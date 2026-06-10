@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adjalma's Practice</title>
+
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+
+    :root{
+      --bg:#050014;
+      --bg2:#130527;
+      --glass:rgba(255,255,255,.07);
+      --line:rgba(255,255,255,.13);
+      --text:#ffffff;
+      --muted:#d8cde8;
+      --soft:#bcaed1;
+      --purple:#7f5af0;
+      --purple2:#5b2ecf;
+      --orange:#d4873f;
+      --orange-soft:#efc18f;
+      --green:#7bd7a2;
+      --red:#ff9c9c;
+    }
+
+    body{
+      min-height:100vh;
+      font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:
+        radial-gradient(circle at top left,rgba(126,87,255,.28),transparent 32%),
+        radial-gradient(circle at bottom right,rgba(212,135,63,.12),transparent 30%),
+        linear-gradient(145deg,var(--bg),var(--bg2));
+      color:var(--text);
+      padding:14px;
+      line-height:1.6;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    .page{width:min(980px,100%);margin:0 auto}
+
+    .hero,.glass,.section{
+      background:var(--glass);
+      border:1px solid var(--line);
+      backdrop-filter:blur(22px);
+      -webkit-backdrop-filter:blur(22px);
+      box-shadow:0 24px 70px rgba(0,0,0,.35);
+    }
+
+    .hero{
+      border-radius:28px;
+      padding:28px 20px;
+      margin-bottom:16px;
+      background:
+        radial-gradient(circle at 90% 0%,rgba(212,135,63,.16),transparent 35%),
+        rgba(255,255,255,.07);
+    }
+
+    .tag{
+      color:var(--orange-soft);
+      text-transform:uppercase;
+      letter-spacing:.22em;
+      font-size:.68rem;
+      font-weight:950;
+      margin-bottom:14px;
+    }
+
+    h1{
+      font-size:clamp(3rem,15vw,6rem);
+      line-height:.88;
+      letter-spacing:-.08em;
+      margin-bottom:16px;
+    }
+
+    h1 em{color:var(--orange);font-style:italic}
+    .hero p{color:var(--muted);max-width:660px;font-size:.98rem}
+
+    form.glass{
+      border-radius:28px;
+      padding:16px;
+      background:
+        radial-gradient(circle at top right,rgba(212,135,63,.10),transparent 34%),
+        rgba(255,255,255,.06);
+    }
+
+    .section{
+      margin-top:16px;
+      padding:18px;
+      border-radius:24px;
+      box-shadow:none;
+      background:rgba(255,255,255,.055);
+    }
+
+    h2{
+      font-size:clamp(1.8rem,9vw,3.2rem);
+      line-height:.95;
+      letter-spacing:-.06em;
+      margin-bottom:16px;
+    }
+
+    label{display:block;font-weight:850;margin:16px 0 7px;color:#fff}
+
+    input[type="text"],textarea{
+      width:100%;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.13);
+      color:white;
+      border-radius:16px;
+      padding:14px;
+      font:inherit;
+      outline:none;
+    }
+
+    textarea{min-height:118px;resize:vertical}
+    input::placeholder,textarea::placeholder{color:#b7a9cf}
+
+    .reading{
+      border-left:4px solid var(--orange);
+      border-radius:0 22px 22px 0;
+      padding:18px;
+      background:rgba(255,255,255,.05);
+      color:#f8f2ff;
+    }
+
+    .reading p{margin-bottom:14px}
+    .reading p:last-child{margin-bottom:0}
+
+    .check-item{
+      padding:15px;
+      border-radius:18px;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.10);
+      margin-bottom:12px;
+    }
+
+    .check-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      align-items:center;
+      font-weight:800;
+      line-height:1.8;
+    }
+
+    .blank{
+      width:96px!important;
+      min-width:76px;
+      text-align:center;
+      padding:9px 11px!important;
+      border-radius:12px!important;
+      border:1px solid rgba(212,135,63,.35)!important;
+      font-weight:900!important;
+      flex:0 0 auto;
+    }
+
+    .hint{color:var(--soft);font-style:italic;font-weight:500;font-size:.9rem}
+
+    .mini-btn{
+      width:100%;
+      margin:12px 0 0;
+      padding:11px 14px;
+      border-radius:999px;
+      font-size:.88rem;
+      box-shadow:none;
+      background:rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.14);
+    }
+
+    .feedback{min-height:20px;margin-top:8px;font-weight:850;font-size:.9rem}
+    .good{color:var(--green)}
+    .bad{color:var(--red)}
+
+    button{
+      width:100%;
+      margin-top:26px;
+      border:none;
+      border-radius:18px;
+      padding:17px;
+      background:linear-gradient(135deg,var(--purple),var(--purple2));
+      color:white;
+      font-size:1rem;
+      font-weight:950;
+      cursor:pointer;
+      box-shadow:0 12px 32px rgba(127,90,240,.35);
+      transition:transform .18s ease, filter .18s ease;
+    }
+
+    button:active{transform:scale(.98)}
+    button:hover{filter:brightness(1.05)}
+
+    .congrats{
+      display:none;
+      text-align:center;
+      margin-top:22px;
+      padding:40px 20px;
+      border-radius:28px;
+      background:rgba(127,90,240,.16);
+      border:1px solid rgba(255,255,255,.14);
+    }
+
+    .congrats.show{display:block}
+    .congrats h2{font-size:clamp(2.5rem,12vw,4.6rem);line-height:.95;margin-bottom:12px}
+    .congrats p{color:var(--muted)}
+    .note{color:var(--soft);font-size:.9rem;margin-top:14px;text-align:center}
+
+    @media(min-width:640px){
+      body{padding:22px}
+      .hero{padding:42px 30px;border-radius:34px}
+      form.glass{padding:26px;border-radius:34px}
+      .section{padding:24px;border-radius:28px}
+      .blank{width:125px!important}
+      .mini-btn{width:auto;padding:10px 16px}
+    }
+
+    @media(max-width:380px){
+      h1{font-size:2.75rem}
+      .check-row{gap:6px}
+      .blank{width:86px!important;min-width:70px}
+    }
+  </style>
+</head>
+
+<body>
+<main class="page">
+  <section class="hero">
+    <div class="tag">YV English · Past Simple</div>
+    <h1>Adjalma’s<br><em>Practice</em></h1>
+    <p>Past Simple with was/were, irregular verbs, Business English, HIMYM, The Big Bang Theory and Marvel.</p>
+  </section>
+
+  <form class="glass" action="https://api.web3forms.com/submit" method="POST" id="practiceForm">
+    <input type="hidden" name="access_key" value="a8402fe4-57c1-4e2c-8659-203d28bef4b8">
+    <input type="hidden" name="subject" value="Adjalma's Practice - Past Simple">
+    <input type="hidden" name="from_name" value="YV English Practice">
+
+    <label>Name</label>
+    <input type="text" name="student_name" required>
+
+    <section class="section">
+      <h2>Reading</h2>
+      <div class="reading">
+        <p>Last weekend, Daniel was very busy, but he tried to make time for the things he likes to do.</p>
+        <p>On Friday night, he watched two episodes of The Big Bang Theory, even though he was tired. He wanted to prove to himself that he wouldn't stop being the person he had always been just because of work.</p>
+        <p>On Saturday morning, he went to a coffee shop and drank a large cappuccino.</p>
+        <p>Later, he met a client and discussed a new project.</p>
+        <p>In the afternoon, he worked from home and sent several emails.</p>
+        <p>At night, he watched one of the Spider-Man movies because a new one is coming out soon.</p>
+        <p>On Sunday, he had lunch with friends.</p>
+        <p>After lunch, he saw an old colleague and talked about work.</p>
+        <p>Before going home, he bought a new headset and got stuck in traffic.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Interpretation</h2>
+      <label>1. Why did Daniel watch The Big Bang Theory even though he was tired?</label>
+      <textarea name="q1" required></textarea>
+      <label>2. What was Daniel trying to prove to himself?</label>
+      <textarea name="q2" required></textarea>
+      <label>3. Who did Daniel meet on Saturday?</label>
+      <textarea name="q3" required></textarea>
+      <label>4. What did he do on Saturday afternoon?</label>
+      <textarea name="q4" required></textarea>
+      <label>5. Do you think Daniel has a healthy work-life balance? Why?</label>
+      <textarea name="q5" required></textarea>
+    </section>
+
+    <section class="section">
+      <h2>Past of To Be</h2>
+      <div id="wasWere"></div>
+    </section>
+
+    <section class="section">
+      <h2>Irregular Verbs</h2>
+      <div id="irregulars"></div>
+    </section>
+
+    <section class="section">
+      <h2>Business English</h2>
+      <div id="business"></div>
+    </section>
+
+    <section class="section">
+      <h2>Pop Culture</h2>
+      <div id="pop"></div>
+    </section>
+
+    <section class="section">
+      <h2>Find the Mistake</h2>
+      <label>Correct the sentences.</label>
+      <textarea name="mistake_1" placeholder="1. Daniel go to a coffee shop."></textarea>
+      <textarea name="mistake_2" placeholder="2. He drink a cappuccino."></textarea>
+      <textarea name="mistake_3" placeholder="3. They was happy."></textarea>
+      <textarea name="mistake_4" placeholder="4. Tony Stark send an email."></textarea>
+      <textarea name="mistake_5" placeholder="5. Barney were at the pub."></textarea>
+    </section>
+
+    <section class="section">
+      <h2>Writing</h2>
+      <label>What did you do last weekend? Write 8–10 sentences. Use at least 5 verbs from today's lesson.</label>
+      <textarea name="writing" required></textarea>
+    </section>
+
+    <button type="submit">Send answers ✦</button>
+    <p class="note">Your answers will be sent to Teacher Yas.</p>
+
+    <div class="congrats" id="congrats">
+      <h2>Congratulations 💜</h2>
+      <p>Your answers were sent to Teacher Yas.</p>
+    </div>
+  </form>
+</main>
+
+<script>
+const groups = {
+  wasWere: [
+    ["Daniel", "very busy last weekend.", "was"],
+    ["The client", "interested in the project.", "was"],
+    ["The clients", "interested in the project.", "were"],
+    ["Daniel's friends", "happy to see him.", "were"],
+    ["Daniel's mother", "happy to see him.", "was"],
+    ["I", "tired after work.", "was"],
+    ["We", "at the coffee shop on Saturday.", "were"]
+  ],
+  irregulars: [
+    ["Daniel", "to a coffee shop.", "went", "go"],
+    ["He", "a cappuccino.", "drank", "drink"],
+    ["He", "a client.", "met", "meet"],
+    ["He", "several emails.", "sent", "send"],
+    ["He", "lunch with friends.", "had", "have"],
+    ["He", "an old colleague.", "saw", "see"],
+    ["He", "a new headset.", "bought", "buy"],
+    ["He", "stuck in traffic.", "got", "get"]
+  ],
+  business: [
+    ["Yesterday I", "three emails.", "sent", "send"],
+    ["We", "a new client.", "met", "meet"],
+    ["She", "a meeting with the manager.", "had", "have"],
+    ["They", "from home.", "worked", "work"],
+    ["I", "positive feedback from my boss.", "got", "get"]
+  ],
+  pop: [
+    ["Sheldon", "a new comic book.", "bought", "buy"],
+    ["Barney", "to MacLaren's Pub.", "went", "go"],
+    ["Tony Stark", "a new idea.", "had", "have"],
+    ["Peter Parker", "MJ at school.", "saw", "see"],
+    ["Leonard", "a famous scientist.", "met", "meet"]
+  ]
+};
+
+function normalize(value){
+  return String(value || "").toLowerCase().trim().replace(/[.,!?;:]/g,"").replace(/\s+/g," ");
+}
+
+function renderGroup(id){
+  const container = document.getElementById(id);
+  container.innerHTML = groups[id].map((item,index)=>{
+    const [start,end,answer,verb] = item;
+    const name = `${id}_${index+1}`;
+    return `
+      <div class="check-item">
+        <div class="check-row">
+          <span>${index+1}. ${start}</span>
+          <input class="blank" type="text" name="${name}" data-answer="${answer}" required>
+          <span>${end}</span>
+          ${verb ? `<span class="hint">(${verb})</span>` : ""}
+        </div>
+        <button type="button" class="mini-btn" onclick="checkOne(this)">Check</button>
+        <div class="feedback"></div>
+      </div>
+    `;
+  }).join("");
+}
+
+function checkOne(btn){
+  const card = btn.closest(".check-item");
+  const input = card.querySelector("input");
+  const feedback = card.querySelector(".feedback");
+  const user = normalize(input.value);
+  const answer = normalize(input.dataset.answer);
+
+  if(user === answer){
+    feedback.textContent = "Correct ✦";
+    feedback.className = "feedback good";
+  } else {
+    feedback.textContent = "Try again.";
+    feedback.className = "feedback bad";
+  }
+}
+
+Object.keys(groups).forEach(renderGroup);
+
+document.getElementById("practiceForm").addEventListener("submit", function(){
+  document.getElementById("congrats").classList.add("show");
+});
+</script>
+</body>
+</html>
